@@ -1,0 +1,31 @@
+:4433 {
+    bind 0.0.0.0
+
+    tls /tmp/configs/cert.pem /tmp/configs/key.pem
+
+    log
+
+    handle / {
+        header Content-Type text/plain
+        respond "OK" 200
+    }
+
+    handle /proto {
+        reverse_proxy 127.0.0.1:3000 {
+            rewrite /proto?proto={http.request.proto}
+        }
+    }
+
+    @hash {
+        path /hash
+        method POST
+    }
+
+    handle @hash {
+        reverse_proxy 127.0.0.1:3000
+    }
+
+    handle {
+        respond "Not Found" 404
+    }
+}

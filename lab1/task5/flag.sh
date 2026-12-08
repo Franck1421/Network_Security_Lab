@@ -1,0 +1,6 @@
+#!/bin/bash
+
+docker compose build
+docker compose up
+
+# FLAG: netsec{h1dd3n_bu7_n0t_f0rg0tt3n_6bb440ee}

@@ -1,0 +1,3 @@
+HiddenServiceDir /var/lib/tor/webserver/
+HiddenServicePort 80 webserver:8080
+ 

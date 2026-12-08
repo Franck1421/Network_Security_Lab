@@ -1,0 +1,20 @@
+services:
+  tor:
+    # https://github.com/dockur/tor
+    image: dockurr/tor
+    container_name: tor
+    ports:
+      - 9050:9050
+      - 8118:8118
+    volumes:
+      - ./tor-config:/etc/tor
+      - ./tor-data:/var/lib/tor
+    restart: unless-stopped
+
+  webserver:
+    container_name: webserver
+    hostname: webserver
+    restart: unless-stopped
+    build: .
+    ports:
+        - 8090:8080
